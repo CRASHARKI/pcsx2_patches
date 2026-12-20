@@ -1,16 +1,20 @@
-gametitle=Jak and Daxter - The Precursor Legacy (NTSC-U) (Greatest Hits)
+gametitle=Jak and Daxter - The Precursor Legacy (USA) (Rev 1)
 
-//[Widescreen 16:9]
-//gsaspectratio=16:9
-//author=ElHecht
-//description=Enable native widescreen.
-//patch=1,EE,202AF7B0,extended,3f1f3b64 // 3f000000 zoom
-//patch=1,EE,202AF75C,extended,bf1f3b64 // bf000000 hud fix for zoom
-//patch=1,EE,2079F628,extended,0015120C // 0014E4C4 force native 16:9 mode
-
+[Widescreen 16:9]
+gsaspectratio=16:9
+author=CRASHARKI
+description=Enable native widescreen.
+// Force 16:9 aspect at startup.
+patch=1,EE,20100154,extended,24020002
+// DecodeAspect returns 2 (16:9) instead of reading the stored value.
+patch=1,EE,20104990,extended,24030002
+// sceScfGetAspect always returns 2 (16:9).
+patch=1,EE,20115C58,extended,03E00008
+patch=1,EE,20115C5C,extended,24020002
 
 [No-Interlacing]
 gsinterlacemode=1
+author=gladiator
 description=No Interlacing & No Blur
 
 // No Interlacing

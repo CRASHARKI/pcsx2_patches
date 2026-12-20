@@ -1,41 +1,13 @@
-//gametitle=Jak 3 (U)(SCUS-97330)
+gametitle=Jak 3 (USA)
 
-//[Widescreen 16:9]
-//gsaspectratio=16:9
-//author=ElHecht (NTSC-U by Arapapa). Disabled due to causing black texture flickering in desert areas.
-
-// 16:9
-//003f033c 00008344 00088744
-//patch=1,EE,2030aec8,extended,3c033f1f // 3c033f00 zoom
-
-//71601400 014c1400 054c1400
-//patch=1,EE,207D5F68,extended,0014867D // 00146071 force native 16:9 mode
-
-//menu fix
-//patch=1,EE,20C15680,extended,43A90000 // 436E33F5
-//patch=1,EE,20C178C0,extended,43420000 // 43082F0F
-
-
-//patch=1,EE,20AC3B60,extended,42860000 // 429E0000
-//patch=1,EE,20AC3BA0,extended,42860000 // 429E0000
-//patch=1,EE,20AC3BE0,extended,42860000 // 429E0000
-//patch=1,EE,20AC3C20,extended,42860000 // 429E0000
-//patch=1,EE,20AC3C60,extended,42860000 // 429E0000
-//patch=1,EE,20AC3CA0,extended,42860000 // 429E0000
-//patch=1,EE,20AC3CE0,extended,42860000 // 429E0000
-//patch=1,EE,20AC3D20,extended,42860000 // 429E0000
-//patch=1,EE,20AC3D60,extended,42860000 // 429E0000
-//patch=1,EE,20AC3DA0,extended,42860000 // 429E0000
-//patch=1,EE,20AC3DE0,extended,42860000 // 429E0000
-
-//patch=1,EE,20AC3B68,extended,43DF8000 // 43D90000
-//patch=1,EE,20AC3BA8,extended,43DF8000 // 43D90000
-//patch=1,EE,20AC3BE8,extended,43DF8000 // 43D90000
-//patch=1,EE,20AC3C28,extended,43DF8000 // 43D90000
-//patch=1,EE,20AC3C68,extended,43DF8000 // 43D90000
-//patch=1,EE,20AC3CA8,extended,43DF8000 // 43D90000
-//patch=1,EE,20AC3CE8,extended,43DF8000 // 43D90000
-//patch=1,EE,20AC3D28,extended,43DF8000 // 43D90000
-//patch=1,EE,20AC3D68,extended,43DF8000 // 43D90000
-//patch=1,EE,20AC3DA8,extended,43DF8000 // 43D90000
-//patch=1,EE,20AC3DE8,extended,43DF8000 // 43D90000
+[Widescreen 16:9]
+gsaspectratio=16:9
+author=CRASHARKI
+description=Enable native widescreen.
+// Force 16:9 aspect at startup.
+patch=1,EE,201002FC,extended,24020002
+// DecodeAspect returns 2 (16:9) instead of reading the stored value.
+patch=1,EE,20103FC8,extended,24020002
+// sceScfGetAspect always returns 2 (16:9).
+patch=1,EE,20111488,extended,03E00008
+patch=1,EE,2011148C,extended,24020002

@@ -1,16 +1,14 @@
-gametitle=Jak II - Renegade (U)(SCUS-97265)
+gametitle=Jak II (USA)
 // This CRC corresponds to an xdelta patched version of the game, needed for RetroAchievements. This is otherwise the exact same experience as the base game.
 
-//[Widescreen 16:9]
-//gsaspectratio=16:9
-//author=ElHecht (NTSC-U by Arapapa)
-//description=Enable native widescreen.
-//003f033c 00008344
-//patch=1,EE,20367ae8,extended,3c033f1f // 3c033f00 zoom
-
-//c1781400 01321400  (PAL c1791400)
-//patch=1,EE,20826E10,extended,0014A709 // 001478C1 force native 16:9 mode
-
-//menu fix
-//patch=1,EE,20B63EA0,extended,43A80000 // 436DE43C
-//patch=1,EE,20B66470,extended,43440000 // 4309CAD8
+[Widescreen 16:9]
+gsaspectratio=16:9
+author=CRASHARKI
+description=Enable native widescreen.
+// Force 16:9 aspect at startup: jal sceScfGetAspect -> addiu v0,zero,2
+patch=1,EE,20100304,extended,24020002
+// DecodeAspect returns 2 (16:9) instead of reading the stored value.
+patch=1,EE,20103BD0,extended,24020002
+// sceScfGetAspect always returns 2 (16:9): jr ra; addiu v0,zero,2
+patch=1,EE,20110930,extended,03E00008
+patch=1,EE,20110934,extended,24020002

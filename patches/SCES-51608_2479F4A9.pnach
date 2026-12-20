@@ -1,13 +1,16 @@
-gametitle=Jak II - Renegade (PAL-M7) SCES-51608 2479F4A9
+gametitle=Jak II - Renegade (Europe, Australia)
 
-//[Widescreen 16:9]
-//gsaspectratio=16:9
-//author=ElHecht
-//description=Enable native widescreen.
-//patch=1,EE,00367BE8,word,3C033F1F // 3C033F00 zoom
-//patch=1,EE,20826F10,extended,0014A709 // 001479C1 force native 16:9 mode
-//patch=1,EE,20B63FE0,extended,43A80000 // 436DE43C menu fix
-//patch=1,EE,20B665B0,extended,43440000 // 4309CAD8
+[Widescreen 16:9]
+gsaspectratio=16:9
+author=CRASHARKI
+description=Enable native widescreen.
+// Force 16:9 aspect at startup.
+patch=1,EE,20100304,extended,24020002
+// DecodeAspect returns 2 (16:9) instead of reading the stored value.
+patch=1,EE,20103C78,extended,24020002
+// sceScfGetAspect always returns 2 (16:9).
+patch=1,EE,201109E8,extended,03E00008
+patch=1,EE,201109EC,extended,24020002
 
 [480p Mode]
 gsinterlacemode=1
